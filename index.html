@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fa" />
+    <meta name="description" content="LapisCV 简历编辑器，实时预览 Markdown 简历并导出 PDF。" />
+    <title>LapisCV · 简历编辑器</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="LapisCV 首页"><span class="brand-mark">L<span>.</span></span><span>Lapis<span class="brand-light">CV</span><small>简历工作台</small></span></a>
+      <nav class="primary-tabs" aria-label="工作台导航"><button id="nav-library">资料库</button><button id="nav-compose" aria-current="page">简历工作台</button></nav>
+      <div class="document-status"><span id="document-name">我的简历</span><span class="status" id="save-status" role="status">本地草稿</span></div>
+      <div class="header-actions">
+        <button id="import-button" class="button subtle">导入 Markdown</button>
+        <button id="download-button" class="button secondary">保存 .md</button>
+        <button id="pdf-button" class="button primary"><span aria-hidden="true">↓</span> 导出 PDF</button>
+      </div>
+      <div class="library-header-actions" hidden><button id="recover-draft-button" class="button secondary" hidden>未同步稿备份</button><button id="backup-import-button" class="button secondary">导入备份</button><button id="backup-download-button" class="button primary">导出资料备份</button></div>
+    </header>
+    <main id="compose-view" class="workspace">
+      <div class="work-pane"><nav class="work-pane-tabs" role="tablist" aria-label="左侧工作区"><button id="controls-tab" type="button" role="tab" aria-selected="true" aria-controls="controls-panel">选材与设置</button><button id="source-tab" type="button" role="tab" aria-selected="false" aria-controls="source-panel" tabindex="-1">源码编辑</button></nav><div class="work-pane-body">
+      <aside id="controls-panel" class="source-panel" role="tabpanel" aria-labelledby="controls-tab" aria-label="简历选材">
+        <div class="source-heading"><span class="eyebrow">COMPOSE</span><h2>为这份简历选材</h2><button id="close-sources" aria-label="关闭选材">×</button></div>
+        <label class="source-field">当前简历 <select id="resume-select" aria-label="当前简历"></select></label>
+        <div class="resume-actions"><button id="new-resume">＋ 新建</button><button id="duplicate-resume">复制</button><button id="rename-resume">重命名</button><button id="delete-resume">删除</button></div>
+        <label class="source-field">目标岗位 <textarea id="target-job" placeholder="例如：后端工程师，强调高并发系统经验" rows="2"></textarea></label>
+        <label class="source-field">简历模板 <select id="resume-template" aria-label="简历模板"></select></label><p id="template-description" class="source-hint"></p>
+        <div class="compose-actions"><button id="compose-button" class="button primary">从选中资料生成</button><button id="ai-open-button" class="button ai-button">✦ AI 润色</button></div>
+        <div id="compose-notice" class="compose-notice" hidden></div>
+        <div class="profile-options"><label><input id="include-contact" type="checkbox" checked>联系方式</label><label><input id="include-avatar" type="checkbox" checked>头像</label><label><input id="include-summary" type="checkbox" checked>简介 / 研究方向</label><label><input id="include-github" type="checkbox" checked>GitHub</label><label><input id="include-ai-profile" type="checkbox" checked>AI 使用信息</label></div>
+        <div class="resume-avatar-controls"><button id="adjust-resume-avatar" type="button" class="button secondary">调整头像</button><button id="replace-resume-avatar" type="button" class="button subtle">上传 / 更换照片</button><p>拖动、缩放调整显示区域，也可直接点击预览中的头像。</p></div>
+        <div id="selection-list" class="selection-list"></div>
+        <div class="source-bottom"><button id="history-button">编辑历史</button><button id="ai-settings-button">AI 设置</button></div>
+      </aside>
+      <section id="source-panel" class="editor-panel" role="tabpanel" aria-labelledby="source-tab" aria-label="Markdown 编辑区" hidden>
+        <div class="panel-heading"><div><span class="eyebrow">WRITE</span><h1>编辑这份简历</h1></div><span class="format-badge">Markdown</span></div>
+        <div class="editor-toolbar" role="toolbar" aria-label="插入格式">
+          <button id="sources-toggle" class="text-tool" aria-label="打开简历选材">选材</button>
+          <button data-format="heading" title="插入二级标题" aria-label="插入二级标题">H<span>2</span></button>
+          <button data-format="bold" title="加粗 Ctrl / ⌘ + B" aria-label="加粗"><b>B</b></button>
+          <button data-format="list" title="插入列表" aria-label="插入列表">☷</button>
+          <button data-format="link" title="插入链接" aria-label="插入链接">↗</button>
+          <span class="toolbar-divider"></span>
+          <button id="avatar-button" class="text-tool" title="插入头像">＋ 头像</button>
+          <button data-format="break" class="text-tool" title="PDF 导出时从新的一页开始">＋ 分页</button>
+          <button id="help-button" class="help-button" aria-label="查看使用说明" title="使用说明">?</button>
+        </div>
+        <div class="editor-body"><div id="line-numbers" class="line-numbers" aria-hidden="true"></div><textarea id="markdown-editor" aria-label="简历 Markdown 内容" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"></textarea></div>
+        <footer class="editor-footer"><span id="word-count">0 字</span><span>修改即时预览 · 自动保存</span></footer>
+      </section></div></div>
+      <section class="preview-panel" aria-label="简历预览区">
+        <div class="preview-label"><span class="live-dot"></span>实时预览</div>
+        <div class="preview-toolbar">
+          <label class="zoom-control" title="Ctrl + 滚轮缩放预览">缩放 <select id="zoom" aria-label="预览缩放"><option value="page">整页显示</option><option value="fit">适应宽度</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+          <details class="settings"><summary>排版 <span aria-hidden="true">⌄</span></summary><div class="settings-popover">
+            <div class="theme-switch" role="group" aria-label="简历主题"><button data-theme="serif" aria-pressed="true">典雅 Serif</button><button data-theme="classic" aria-pressed="false">经典 Classic</button></div>
+            <label>正文字号 <select id="font-size"><option value="9">9 pt</option><option value="9.5" selected>9.5 pt</option><option value="10">10 pt</option><option value="10.5">10.5 pt</option><option value="11">11 pt</option><option value="12">12 pt</option></select></label>
+            <label>行高 <select id="line-height"><option value="1.5">1.5</option><option value="1.6">1.6</option><option value="1.8" selected>1.8</option><option value="2">2.0</option></select></label>
+            <label>页边距 <select id="page-margin"><option value="10">紧凑 · 10 mm</option><option value="15" selected>标准 · 15 mm</option><option value="20">宽松 · 20 mm</option></select></label>
+            <label>主题颜色 <input id="accent-color" type="color" value="#4870ad" /></label>
+            <label>姓名字号 <select id="name-size"></select></label>
+            <label>联系方式字号 <select id="contact-size"></select></label>
+            <label class="layout-toggle"><span>紧凑顶部布局</span><input id="compact-header" type="checkbox" checked></label>
+            <label class="layout-toggle"><span>项目职责与内容同行</span><input id="compact-projects" type="checkbox" checked></label>
+            <div id="section-fonts"></div>
+            <button id="reset-section-fonts" class="button subtle">重置各部分字号</button>
+            <div class="settings-note">应用于预览和导出</div>
+          </div></details>
+        </div>
+        <div id="preview-scroll" class="preview-scroll">
+          <div id="paper-wrap" class="paper-wrap"><iframe id="resume-preview" title="简历实时预览" sandbox="allow-same-origin allow-modals" referrerpolicy="no-referrer"></iframe></div>
+        </div>
+        <footer class="preview-footer"><div class="template-actions"><span>A4 · 210 × 297 mm</span><button data-template="cn">中文示例</button><button data-template="en">English</button></div><span>Ctrl + 滚轮缩放 · PDF 保留文字与链接</span></footer>
+      </section>
+    </main>
+    <main id="library-view" class="library-view" hidden>
+      <aside class="library-sidebar"><span class="eyebrow">MY MATERIALS</span><h1>个人资料库</h1><p>维护完整经历，按需选入简历。</p><nav id="library-nav" aria-label="资料分类"></nav><div class="library-storage-note"><span class="live-dot"></span><span id="workbench-save" role="status">资料保存在此浏览器</span></div></aside>
+      <section class="library-content"><div class="library-page-heading"><div><span class="eyebrow">PROFILE LIBRARY</span><h2 id="library-section-title">基本信息</h2><p id="library-section-description">维护姓名、联系方式、简介和头像。</p></div><button id="add-entry" class="button primary" hidden>＋ 添加条目</button></div><div id="library-section-content"></div></section>
+    </main>
+    <nav class="mobile-tabs" aria-label="切换工作区"><button data-view="editor" aria-pressed="true">编辑</button><button data-view="preview" aria-pressed="false">预览</button></nav>
+    <input id="markdown-file" type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" hidden />
+    <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+    <input id="library-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+    <input id="backup-file" type="file" accept=".json,application/json" hidden />
+    <div id="toast" class="toast" role="status" hidden></div>
+    <dialog id="help-dialog"><div class="dialog-header"><h2>从文字到一份简历</h2><button id="close-help" aria-label="关闭说明">×</button></div><p>左侧编辑 Markdown，右侧会自动更新。也可以导入已有的 .md 文件。</p><ul><li><code># 姓名</code> 是简历标题，<code>## 工作经历</code> 是章节标题。</li><li><code>**重点**</code> 加粗文字，<code>- 内容</code> 创建列表。</li><li>插入 <code>---</code>，导出 PDF 时会从下一页开始。</li><li>头像按钮可以插入本地图片，图片会随 Markdown 保存。</li><li>导出 PDF 会打开浏览器打印窗口。选择“另存为 PDF”，使用 A4 纸张，关闭浏览器页眉和页脚，保持 100% 比例。</li></ul><p class="help-note">本机服务会将资料保存到项目的 .local/workspace.json，不同浏览器访问同一服务可以共用。纯静态网页仅保存到当前浏览器，左侧状态会明确显示。建议定期导出资料备份。远程头像需要网络连接。</p></dialog>
+    <dialog id="replace-dialog"><div class="dialog-header"><h2>替换当前简历？</h2></div><p>载入内容将替换当前草稿。可以先保存一份 Markdown 文件。</p><div class="dialog-actions"><button id="cancel-replace" class="button secondary">取消</button><button id="backup-replace" class="button secondary">保存后替换</button><button id="confirm-replace" class="button primary">替换</button></div></dialog>
+    <dialog id="entry-dialog" class="wide-dialog"><form id="entry-form"><div class="dialog-header"><h2 id="entry-dialog-title">添加条目</h2><button type="button" data-close="entry-dialog" aria-label="关闭条目编辑">×</button></div><div id="entry-fields" class="form-grid"></div><label class="form-label full-width">经历描述<textarea id="entry-description" rows="6" placeholder="写下事实、承担的工作和已有成果，支持 Markdown 列表。"></textarea></label><p class="source-hint">这里维护原始资料。针对具体岗位的修改可以在简历工作台单独保存。</p><div class="dialog-actions"><button type="button" data-close="entry-dialog" class="button secondary">取消</button><button type="submit" class="button primary">保存条目</button></div></form></dialog>
+    <dialog id="adjust-dialog" class="wide-dialog"><div class="dialog-header"><h2>调整本简历中的描述</h2><button data-close="adjust-dialog" aria-label="关闭描述调整">×</button></div><p id="adjust-title"></p><label class="form-label">经历描述<textarea id="adjust-description" rows="8"></textarea></label><p class="source-hint">修改只用于当前简历，资料库保留原文。</p><div class="dialog-actions"><button id="reset-adjust" class="button secondary">恢复资料原文</button><button id="save-adjust" class="button primary">保存调整</button></div></dialog>
+    <dialog id="name-dialog"><form id="name-form"><div class="dialog-header"><h2 id="name-dialog-title">新建简历</h2><button type="button" data-close="name-dialog" aria-label="关闭简历命名">×</button></div><label class="form-label">简历名称<input id="resume-name-input" required maxlength="100" placeholder="例如：后端岗位 · 秋招"></label><div class="dialog-actions"><button type="button" data-close="name-dialog" class="button secondary">取消</button><button type="submit" class="button primary">保存</button></div></form></dialog>
+    <dialog id="action-dialog"><div class="dialog-header"><h2 id="action-title">确认操作</h2></div><p id="action-message"></p><div class="dialog-actions"><button id="cancel-action" class="button secondary">取消</button><button id="confirm-action" class="button primary">确认</button></div></dialog>
+    <dialog id="history-dialog" class="wide-dialog"><div class="dialog-header"><h2>当前简历的编辑历史</h2><button data-close="history-dialog" aria-label="关闭编辑历史">×</button></div><p class="source-hint">生成、采用 AI 建议和恢复内容前，会保留最近 8 份编辑稿。</p><div id="history-list"></div></dialog>
+    <dialog id="ai-settings-dialog" class="wide-dialog"><form id="ai-settings-form"><div class="dialog-header"><h2>AI 接口设置</h2><button type="button" data-close="ai-settings-dialog" aria-label="关闭 AI 设置">×</button></div><p>支持提供 Chat Completions 的 OpenAI 兼容接口。</p><label class="form-label">接口地址（含 /v1 等基础路径）<input id="ai-base-url" type="url" required placeholder="https://api.example.com/v1"></label><label class="form-label">模型名称<input id="ai-model" required maxlength="200" placeholder="填写服务商提供的模型名称"></label><label class="form-label">API 密钥<input id="ai-key" type="password" autocomplete="new-password" placeholder="已有密钥时留空可保留"></label><label class="inline-option"><input id="ai-clear-key" type="checkbox">清除已有密钥（本地模型可不需要密钥）</label><p id="ai-config-status" class="source-hint">配置仅保存在本地服务端，不会写入资料备份。</p><div class="dialog-actions"><button type="button" data-close="ai-settings-dialog" class="button secondary">取消</button><button type="submit" class="button primary" id="ai-save-settings">保存设置</button></div></form></dialog>
+    <dialog id="ai-dialog" class="ai-dialog"><div class="dialog-header"><h2>润色当前简历</h2><button data-close="ai-dialog" aria-label="关闭 AI 润色">×</button></div><div class="ai-controls"><label class="form-label">润色范围<select id="ai-scope"></select></label><label class="form-label">表达方向<select id="ai-style"><option value="professional">清晰、专业</option><option value="concise">精简表达</option><option value="achievement">突出已有成果</option><option value="academic">学术表达</option></select></label><button id="ai-generate" class="button primary">生成建议</button></div><p id="ai-request-note" class="source-hint">点击生成后，会将所选文字与目标岗位发送到你配置的 AI 服务。请核对建议中的事实。</p><div class="ai-comparison"><label class="form-label">原文<textarea id="ai-original" rows="12" readonly></textarea></label><label class="form-label">建议稿 · 可继续修改<textarea id="ai-suggestion" rows="12" placeholder="AI 建议将显示在这里。"></textarea></label></div><p id="ai-result-status" role="status"></p><div class="dialog-actions"><button data-close="ai-dialog" class="button secondary">保留原文</button><button id="ai-apply" class="button primary" disabled>采用建议</button></div></dialog>
+    <script type="module" src="/web/main.js"></script>
+  </body>
+</html>

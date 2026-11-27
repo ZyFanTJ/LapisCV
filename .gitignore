@@ -6,3 +6,11 @@ community-plugins.json
 core-plugins-migration.json
 workspace.json
 build*
+node_modules/
+dist/
+test-results/
+playwright-report/
+.npm-cache/
+.web-fonts/
+.local/
+.env.local

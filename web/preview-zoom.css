@@ -1,0 +1,20 @@
+.preview-panel { position: relative; }
+.preview-panel > .preview-label { position: absolute; z-index: 3; top: 16px; left: 18px; font-size: 11px; color: #7c899b; pointer-events: none; }
+.preview-panel > .preview-toolbar { position: absolute; z-index: 5; top: 9px; right: 14px; height: 34px; padding: 0 10px; gap: 12px; background: #fffffff0; border: 1px solid #e0e5ee; border-radius: 7px; box-shadow: 0 2px 8px #263a5510; }
+.preview-toolbar .zoom-control { color: #7c899b; font-size: 11px; }
+.preview-toolbar .zoom-control select { color: #526881; font-size: 11px; max-width: 100px; }
+.preview-toolbar .settings { font-size: 11px; }
+.preview-toolbar .settings summary { padding: 6px 0; gap: 6px; }
+.preview-toolbar .settings-popover { top: 35px; max-height: calc(100dvh - 150px); }
+.settings-popover .theme-switch { margin: 0 0 18px; }
+.settings-popover .theme-switch button { flex: 1; }
+.preview-panel > .preview-scroll { display: flex; flex-direction: column; padding: 12px 14px; overscroll-behavior: contain; }
+.preview-panel .paper-wrap { flex: 0 0 auto; margin: auto; }
+.preview-panel > .preview-footer { position: absolute; z-index: 3; bottom: 5px; left: 16px; right: 16px; height: 26px; padding: 0; border: 0; background: transparent; font-size: 9px; pointer-events: none; }
+.preview-footer button { pointer-events: auto; }
+@media (max-width: 760px) {
+  .preview-panel > .preview-label { display: none; }
+  .preview-panel > .preview-toolbar { top: 6px; right: 8px; }
+  .preview-panel > .preview-footer { display: none; }
+  .preview-panel > .preview-scroll { padding: 10px; }
+}

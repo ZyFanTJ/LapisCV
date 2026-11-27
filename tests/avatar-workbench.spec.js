@@ -1,0 +1,48 @@
+import { test, expect } from './fixtures.js';
+const preview = (page) => page.frameLocator('#resume-preview');
+test('workbench and preview crop from the original, keep manual text, and persist independent photos in copies and recomposition', async ({ page }) => {
+  await page.goto('/'); await expect(page.locator('body')).toHaveAttribute('data-workbench-ready', 'true');
+  const original = await page.evaluate(() => {
+    const canvas = document.createElement('canvas'); canvas.width = 600; canvas.height = 300;
+    const context = canvas.getContext('2d'); context.fillStyle = '#ff0000'; context.fillRect(0, 0, 300, 300); context.fillStyle = '#0000ff'; context.fillRect(300, 0, 300, 300);
+    return canvas.toDataURL('image/png');
+  });
+  await page.getByRole('tab', { name: '源码编辑' }).click();
+  await page.locator('#markdown-editor').fill('# 测试\n\n## 项目经验\n\n人工调整的正文保持原样。');
+  await page.getByRole('tab', { name: '选材与设置' }).click();
+  await expect(page.locator('#adjust-resume-avatar')).toBeDisabled();
+  await page.locator('#avatar-file').setInputFiles({ name: 'offset.png', mimeType: 'image/png', buffer: Buffer.from(original.split(',')[1], 'base64') });
+  await expect(page.locator('#avatar-crop-dialog')).toBeVisible();
+  await page.locator('#crop-apply').click();
+  await expect(preview(page).locator('body')).toContainText('人工调整的正文保持原样。');
+  await page.locator('#adjust-resume-avatar').click();
+  await expect(page.locator('#crop-image')).toHaveAttribute('src', original);
+  const box = await page.locator('#crop-viewport').boundingBox();
+  await page.mouse.move(box.x + 140, box.y + 140); await page.mouse.down(); await page.mouse.move(box.x + 5, box.y + 140); await page.mouse.up();
+  await page.locator('#crop-apply').click();
+  const cropped = await preview(page).locator('img.avatar').getAttribute('src');
+  const blue = await preview(page).locator('img.avatar').evaluate(async (image) => {
+    await image.decode(); const canvas = document.createElement('canvas'); canvas.width = canvas.height = 512; const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
+    return context.getImageData(256, 256, 1, 1).data[2];
+  });
+  expect(blue).toBeGreaterThan(240);
+  await expect(page.locator('#save-status')).toHaveText('已保存到本机文件'); await page.reload();
+  await expect(preview(page).locator('img.avatar')).toHaveAttribute('src', cropped);
+  await preview(page).getByRole('button', { name: '调整头像显示区域' }).click();
+  await expect(page.locator('#crop-image')).toHaveAttribute('src', original);
+  await page.locator('#crop-zoom').fill('2'); await page.locator('#crop-cancel').click();
+  await expect(preview(page).locator('img.avatar')).toHaveAttribute('src', cropped);
+  await page.locator('#duplicate-resume').click(); await page.locator('#name-form').getByRole('button', { name: '保存', exact: true }).click();
+  await page.locator('#adjust-resume-avatar').click(); await page.locator('#crop-reset').click(); await page.locator('#crop-apply').click();
+  await expect(preview(page).locator('img.avatar')).not.toHaveAttribute('src', cropped);
+  const copyPhoto = await preview(page).locator('img.avatar').getAttribute('src');
+  await page.locator('#compose-button').click(); await page.locator('#confirm-action').click();
+  await expect(preview(page).locator('img.avatar')).toHaveAttribute('src', copyPhoto);
+  await page.locator('#nav-library').click();
+  const downloading = page.waitForEvent('download'); await page.locator('#backup-download-button').click();
+  const stream = await (await downloading).createReadStream(); let text = ''; for await (const chunk of stream) text += chunk.toString('utf8');
+  const model = JSON.parse(text);
+  expect(model.library.basic.avatar).toBe('');
+  expect(model.resumes[0].avatarOverride).toMatchObject({ source: original, image: cropped });
+  expect(model.resumes[1].avatarOverride).toMatchObject({ source: original, image: copyPhoto });
+});

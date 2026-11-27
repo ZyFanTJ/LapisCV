@@ -1,0 +1,29 @@
+{
+  "retrievedAt": "2026-10-12",
+  "assets": [
+    {
+      "name": "Codex",
+      "file": "codex.png",
+      "page": "https://marketplace.visualstudio.com/items?itemName=OpenAI.chatgpt",
+      "url": "https://openai.gallerycdn.vsassets.io/extensions/openai/chatgpt/26.51007.21434/1791508178385/Microsoft.VisualStudio.Services.Icons.Default",
+      "sha256": "2ce1c57dd3b312417106a487815ab1235bddce17e1fa9b32a2f048bd71ee25d3",
+      "byteLength": 10969
+    },
+    {
+      "name": "Claude",
+      "file": "claude.png",
+      "page": "https://claude.com/",
+      "url": "https://assets.claude.com/95a868946ac8a31e5ff832e2899f294aa368b836.png",
+      "sha256": "4004381309500f25e49a1ae639912ce307ea81da74cc383954a1ac8b9d343fe6",
+      "byteLength": 1198
+    },
+    {
+      "name": "Gemini",
+      "file": "gemini.svg",
+      "page": "https://github.com/lobehub/lobe-icons",
+      "url": "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/gemini-color.svg",
+      "sha256": "8ab0a9bafec11f7e69bcb9fc4ffd8f1bc927d1ddcbbb6ff36dee5ae8b5a9d602",
+      "byteLength": 2836
+    }
+  ]
+}

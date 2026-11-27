@@ -38,6 +38,43 @@
 
 ## Quick Start
 
+### Web editor
+
+The repository includes a browser resume workbench with an independent material library, multiple resume drafts, selective composition, Classic and Serif templates, live Markdown preview, per-resume edits, AI suggestion review, and Markdown/PDF export. Maintain basic information, avatars, education, employment, projects, research, skills, awards, and other experience in the library, then select material for each resume.
+
+With Node.js 22.12 or newer, run the following from the repository root:
+
+```shell
+npm install
+npm run dev
+```
+
+Open the local URL printed in the terminal (normally `http://127.0.0.1:5173`). On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
+
+The Layout menu supports separate font sizes for the name, contact information, and each section's body, heading and entry titles. Settings are saved per resume and retained in backups and copies. The default compact header aligns the photo beside the name and wrapping contact information. Project responsibility and achievement labels share a line with their content; both compact layouts can be disabled. Layout settings apply to the preview and PDF, while Markdown export preserves the source text.
+
+The left workspace switches between material selection and source editing using tabs, sharing the same live preview. Switching preserves text, cursor and scroll position. Education rows show the degree first and sort doctoral, master's and bachelor's records in that order. Tongji University uses an embedded local mark; upload other school logos in the education editor. Awards and certificates share a category, with inline award issuers and local certificate badges such as CET-4 and CET-6. Badge details and scores are optional.
+
+Avatar uploads open a crop dialog with dragging, zoom and arrow-key adjustments. Use Adjust Avatar in the workbench or click the preview photo to crop it again from the saved original. Applying updates only the current resume's photo immediately. Each draft retains its own original image and crop through reloads, copies, backups and recomposition. Adjust Region in the material library still maintains the shared default photo.
+
+The preview defaults to fitting the whole page, with fit-width and fixed scales available. Hold Ctrl while using the wheel over the paper or preview background to scale only the preview. Browser zoom, resume typography and PDF dimensions remain unchanged. Floating controls preserve the full preview height; template switching is in the Layout menu.
+
+Reorder material using drag handles, arrow buttons, or arrow keys on a focused handle. Selection does not change item position. Each draft retains its order through copies and backups; new records append at the end. Education keeps degree order. Standard draft blocks reorder immediately while preserving existing text; custom source that cannot be identified stays intact until recomposition. Long paragraphs, including research citations and project descriptions, are justified in previews and PDFs.
+
+The header shows the full GitHub URL for printed copies, cumulative Token consumption in B (billions), and optional Codex and Claude subscriptions with local icons. A short introduction follows the header without a heading. Its font size and visibility can be adjusted separately; each resume also controls whether GitHub and AI usage information appear. Honor badges share the certificate badge layout with gold text and an optional date. Their issuers remain in the library and appear in text row mode.
+
+PDF export opens the browser print dialog. Select Save as PDF, A4 paper, 100% scale, and disable browser headers and footers. A standalone `---` forces a page break. With the local Node service, the library, avatars, resume versions and history are stored in `.local/workspace.json`. Different browsers and both localhost addresses share this file, which survives server restarts. Saves use atomic replacement and retain the preceding version in `.local/workspace.json.bak`. The UI shows the actual storage location. Export a JSON backup to migrate material to another computer. Markdown export saves the current resume. Uploaded avatars are embedded in Markdown, while remote avatar URLs require a network connection. Imported HTML is sanitized before preview. Recomposition and AI acceptance preserve recent draft history.
+
+Existing IndexedDB data is automatically migrated when the local workspace file is empty. Browser storage remains a cache and is the explicit fallback for static-only hosting. Concurrent stale saves are rejected instead of overwriting newer data; the unsynchronized draft remains available through a recovery backup after reloading.
+
+Configure an OpenAI-compatible base URL, model, and optional API key in AI Settings. The server calls `POST /chat/completions`. Settings are stored in the ignored `.local/ai-settings.json`; keys are never returned to the browser or included in backups. Environment variables in `.env.local` (`AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY`) override these settings after a restart. AI suggestions can target the whole resume or a selected description; review and edit the result before applying it. Original library records remain available.
+
+Run `npm run build` to produce `dist`, and `npm run preview` to inspect it. `npm run serve` runs the production site, workspace storage and AI API locally (default port 5173; override with `PORT`). A static-only deployment supports browser-local material, editing and exports; shared file storage and AI require the Node API. This version is intended for local use. Existing editor templates remain available independently.
+
+Run `npm test` for browser checks using locally installed Microsoft Edge. On other systems, run `npx playwright install chromium` and set `PLAYWRIGHT_CHANNEL=chromium` before testing.
+
+Run `npm run test:domain` for material and AI protocol tests, and `npm run test:fonts` for PDF font mapping checks. To extend material categories, edit `SECTIONS` in `web/domain.js`. Register additional templates in `web/templates.js` with their metadata, CSS and `render(library, resume)` function. Future exporters can reuse the same structured library and resume configuration.
+
 ### Installation
 
 <details>

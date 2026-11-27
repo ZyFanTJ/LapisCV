@@ -1,0 +1,38 @@
+.workspace { grid-template-columns: minmax(340px, 36%) minmax(0, 1fr); }
+.work-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #fff; border-right: 1px solid var(--border); }
+.work-pane-tabs { display: flex; gap: 4px; flex-shrink: 0; align-items: center; height: 56px; padding: 8px 18px; border-bottom: 1px solid var(--border); background: #fafbfc; }
+.work-pane-tabs button { flex: 1; border: 1px solid transparent; border-radius: 6px; padding: 9px 14px; background: transparent; color: #8390a5; font-size: 12px; }
+.work-pane-tabs button[aria-selected=true] { color: #385f99; background: #fff; border-color: #dfe6f1; box-shadow: 0 2px 4px #263a5510; }
+.work-pane-body { display: flex; flex: 1; min-height: 0; min-width: 0; }
+.work-pane-body > .source-panel, .work-pane-body > .editor-panel { display: flex; flex: 1; width: 100%; position: static; border-right: 0; height: auto; min-width: 0; box-shadow: none; }
+.work-pane .source-panel { padding: 24px 26px 0; }
+.work-pane .source-heading h2 { font-size: 18px; }
+.work-pane .source-field { font-size: 12px; }
+.work-pane .source-field select, .work-pane .source-field textarea { font-size: 12px; }
+.work-pane .selection-heading strong { font-size: 13px; }
+.work-pane .selection-item label { font-size: 12px; }
+.work-pane .selection-item button { font-size: 11px; }
+.work-pane .compose-actions .button { font-size: 12px; padding: 10px 13px; }
+.work-pane .profile-options { font-size: 12px; gap: 12px; }
+.work-pane .resume-actions { gap: 20px; }
+.work-pane .resume-actions button, .work-pane .source-bottom button { font-size: 11px; }
+#sources-toggle, #close-sources { display: none !important; }
+.school-logo-controls { display: flex; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.library-school-logo { width: 32px; height: 32px; object-fit: contain; }
+.credential-badge { display: inline-flex; align-items: stretch; border-radius: 3px; overflow: hidden; white-space: nowrap; color: #fff; font: 11px/1.6 'Lapis UI', sans-serif; vertical-align: middle; }
+.credential-label { background: #555e68; padding: 2px 8px; }
+.credential-value { background: #087fc0; padding: 2px 8px; }
+.credential-green .credential-value { background: #238b57; }
+.certificate-entry { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 12px 0 0; }
+.certificate-issuer, .certificate-date { color: #8795aa; font-size: 11px; }
+.honor-badge .honor-title { color: #f0d393; }
+.honor-badge .honor-date { color: #70551e; background: #eef0f3; }
+@media (min-width: 1600px) { .workspace { grid-template-columns: minmax(400px, 35%) minmax(0, 1fr); } }
+@media (max-width: 1100px) and (min-width: 761px) { .workspace { grid-template-columns: minmax(310px, 40%) minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .workspace { display: block; }
+  .work-pane { height: 100%; border-right: 0; }
+  body[data-view=preview] .work-pane { display: none; }
+  .work-pane-tabs { height: 48px; padding: 6px 14px; }
+  .work-pane .source-panel { padding: 20px 20px 0; }
+}
